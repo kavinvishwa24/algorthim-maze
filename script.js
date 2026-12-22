@@ -1,13 +1,27 @@
-const introScreen = document.getElementById("intro-screen");
+const menuScreen = document.getElementById("menu-screen");
+const instructionsModal = document.getElementById("instructions-modal");
+const exitScreen = document.getElementById("exit-screen");
 const gameScreen = document.getElementById("game-screen");
-const playBtn = document.getElementById("play-btn");
+
+const startBtn = document.getElementById("start-btn");
+const instructionsBtn = document.getElementById("instructions-btn");
+const exitBtn = document.getElementById("exit-btn");
+const closeInstructionsBtn = document.getElementById("close-instructions-btn");
+const returnMenuBtn = document.getElementById("return-menu-btn");
 const backBtn = document.getElementById("back-btn");
+
 const mazeGrid = document.getElementById("maze-grid");
 const programQueueEl = document.getElementById("program-queue");
 const statusMsg = document.getElementById("status-msg");
 const runBtn = document.getElementById("run-btn");
 const resetBtn = document.getElementById("reset-btn");
 const clearBtn = document.getElementById("clear-btn");
+
+function showScreen(target) {
+  [menuScreen, instructionsModal, exitScreen, gameScreen].forEach((el) => {
+    el.classList.toggle("hidden", el !== target);
+  });
+}
 
 // 0 = path, 1 = wall, 2 = goal
 const MAZE = [
@@ -124,16 +138,16 @@ async function runAlgorithm() {
   runBtn.disabled = false;
 }
 
-playBtn.addEventListener("click", () => {
-  introScreen.classList.add("hidden");
-  gameScreen.classList.remove("hidden");
+startBtn.addEventListener("click", () => {
+  showScreen(gameScreen);
   resetPlayer();
 });
 
-backBtn.addEventListener("click", () => {
-  gameScreen.classList.add("hidden");
-  introScreen.classList.remove("hidden");
-});
+instructionsBtn.addEventListener("click", () => showScreen(instructionsModal));
+closeInstructionsBtn.addEventListener("click", () => showScreen(menuScreen));
+exitBtn.addEventListener("click", () => showScreen(exitScreen));
+returnMenuBtn.addEventListener("click", () => showScreen(menuScreen));
+backBtn.addEventListener("click", () => showScreen(menuScreen));
 
 document.querySelectorAll(".btn-cmd").forEach((btn) => {
   btn.addEventListener("click", () => {

@@ -7,28 +7,56 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Layered Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
   <main class="app">
-    <!-- Title & Intro Screen -->
-    <section id="intro-screen" class="card intro-screen" aria-labelledby="game-title">
+    <!-- Main Menu Screen -->
+    <section id="menu-screen" class="card menu-screen" aria-labelledby="game-title">
       <div class="badge">Logic &amp; Pathfinding</div>
       <h1 id="game-title" class="game-title">Algorithm Maze</h1>
+      <p class="tagline">
+        Guide your character through the maze using clear, step-by-step algorithmic instructions.
+      </p>
 
+      <nav class="menu-actions" aria-label="Main menu">
+        <button id="start-btn" class="btn-primary" type="button">Start Game</button>
+        <button id="instructions-btn" class="btn-secondary" type="button">Instructions</button>
+        <button id="exit-btn" class="btn-danger" type="button">Exit</button>
+      </nav>
+    </section>
+
+    <!-- Instructions Modal -->
+    <section
+      id="instructions-modal"
+      class="card modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="instructions-title"
+    >
+      <h2 id="instructions-title" class="modal-title">How to Play</h2>
       <p class="objective">
-        <strong>Objective:</strong> Reach the glowing exit tile in as few steps as possible without hitting walls.
+        <strong>Objective:</strong> Reach the glowing exit tile (★) without hitting any walls.
       </p>
-
       <p class="explanation">
-        Guide your character through the maze by building a sequence of <strong>algorithmic steps</strong>—like
-        <code>Move Forward</code>, <code>Turn Left</code>, and <code>Turn Right</code>—then execute your program to watch your character follow your instructions.
+        Build a sequence of <strong>algorithmic steps</strong>—such as
+        <code>Move Forward</code>, <code>Turn Left</code>, and <code>Turn Right</code>—then press
+        <strong>Run Algorithm</strong> to watch your character execute your program.
       </p>
-
       <div class="steps-preview" aria-label="Example algorithmic steps">
         <span class="step-chip">1. Move Forward</span>
         <span class="step-chip">2. Turn Right</span>
         <span class="step-chip">3. Move Forward</span>
       </div>
+      <button id="close-instructions-btn" class="btn-primary" type="button">Back to Menu</button>
+    </section>
 
-      <button id="play-btn" class="btn-primary" type="button">Play</button>
+    <!-- Exit Screen -->
+    <section id="exit-screen" class="card exit-screen hidden" aria-labelledby="exit-title">
+      <h2 id="exit-title" class="modal-title">Thanks for Playing!</h2>
+      <p class="tagline">You have exited Algorithm Maze. You can close this tab or return to the main menu.</p>
+      <button id="return-menu-btn" class="btn-secondary" type="button">Return to Main Menu</button>
     </section>
 
     <!-- Playable Maze Screen -->
@@ -38,7 +66,7 @@
           <h2 class="game-subtitle">Algorithm Maze</h2>
           <p id="level-label" class="level-label">Level 1 — First Steps</p>
         </div>
-        <button id="back-btn" class="btn-secondary" type="button">Back to Intro</button>
+        <button id="back-btn" class="btn-secondary" type="button">Main Menu</button>
       </header>
 
       <div class="game-layout">

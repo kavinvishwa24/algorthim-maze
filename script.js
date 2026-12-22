@@ -1,0 +1,160 @@
+const introScreen = document.getElementById("intro-screen");
+const gameScreen = document.getElementById("game-screen");
+const playBtn = document.getElementById("play-btn");
+const backBtn = document.getElementById("back-btn");
+const mazeGrid = document.getElementById("maze-grid");
+const programQueueEl = document.getElementById("program-queue");
+const statusMsg = document.getElementById("status-msg");
+const runBtn = document.getElementById("run-btn");
+const resetBtn = document.getElementById("reset-btn");
+const clearBtn = document.getElementById("clear-btn");
+
+// 0 = path, 1 = wall, 2 = goal
+const MAZE = [
+  [0, 0, 1, 0, 0],
+  [1, 0, 1, 0, 1],
+  [0, 0, 0, 0, 0],
+  [0, 1, 1, 1, 0],
+  [0, 0, 0, 1, 2],
+];
+
+// Directions: 0 = N, 1 = E, 2 = S, 3 = W
+const DIRS = [
+  { dr: -1, dc: 0, icon: "▲" },
+  { dr: 0, dc: 1, icon: "▶" },
+  { dr: 1, dc: 0, icon: "▼" },
+  { dr: 0, dc: -1, icon: "◀" },
+];
+
+const CMD_LABELS = {
+  FORWARD: "Move Forward",
+  LEFT: "Turn Left",
+  RIGHT: "Turn Right",
+};
+
+let player = { r: 0, c: 0, dir: 1 };
+let queue = [];
+let running = false;
+
+function renderMaze() {
+  mazeGrid.innerHTML = "";
+  for (let r = 0; r < MAZE.length; r++) {
+    for (let c = 0; c < MAZE[r].length; c++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      if (MAZE[r][c] === 1) cell.classList.add("wall");
+      if (MAZE[r][c] === 2) {
+        cell.classList.add("goal");
+        cell.textContent = "★";
+      }
+      if (player.r === r && player.c === c) {
+        cell.classList.add("player");
+        cell.textContent = DIRS[player.dir].icon;
+      }
+      mazeGrid.appendChild(cell);
+    }
+  }
+}
+
+function renderQueue() {
+  programQueueEl.innerHTML = "";
+  queue.forEach((cmd) => {
+    const li = document.createElement("li");
+    li.textContent = CMD_LABELS[cmd];
+    programQueueEl.appendChild(li);
+  });
+}
+
+function setStatus(text, type = "") {
+  statusMsg.textContent = text;
+  statusMsg.className = `status-msg ${type}`.trim();
+}
+
+function resetPlayer() {
+  player = { r: 0, c: 0, dir: 1 };
+  renderMaze();
+  setStatus("Add algorithmic steps, then press Run.");
+}
+
+async function runAlgorithm() {
+  if (running || queue.length === 0) return;
+  running = true;
+  runBtn.disabled = true;
+  player = { r: 0, c: 0, dir: 1 };
+  renderMaze();
+  setStatus("Running algorithm...");
+
+  for (const cmd of queue) {
+    await new Promise((res) => setTimeout(res, 320));
+    if (cmd === "LEFT") {
+      player.dir = (player.dir + 3) % 4;
+    } else if (cmd === "RIGHT") {
+      player.dir = (player.dir + 1) % 4;
+    } else if (cmd === "FORWARD") {
+      const nr = player.r + DIRS[player.dir].dr;
+      const nc = player.c + DIRS[player.dir].dc;
+      if (
+        nr < 0 ||
+        nr >= MAZE.length ||
+        nc < 0 ||
+        nc >= MAZE[0].length ||
+        MAZE[nr][nc] === 1
+      ) {
+        renderMaze();
+        setStatus("Blocked by a wall! Adjust your steps and try again.", "error");
+        running = false;
+        runBtn.disabled = false;
+        return;
+      }
+      player.r = nr;
+      player.c = nc;
+    }
+    renderMaze();
+
+    if (MAZE[player.r][player.c] === 2) {
+      setStatus("Goal reached! Algorithm succeeded.", "win");
+      running = false;
+      runBtn.disabled = false;
+      return;
+    }
+  }
+
+  setStatus("Program finished before reaching the goal. Add more steps!", "error");
+  running = false;
+  runBtn.disabled = false;
+}
+
+playBtn.addEventListener("click", () => {
+  introScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  resetPlayer();
+});
+
+backBtn.addEventListener("click", () => {
+  gameScreen.classList.add("hidden");
+  introScreen.classList.remove("hidden");
+});
+
+document.querySelectorAll(".btn-cmd").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (running) return;
+    queue.push(btn.dataset.cmd);
+    renderQueue();
+  });
+});
+
+clearBtn.addEventListener("click", () => {
+  if (running) return;
+  queue = [];
+  renderQueue();
+});
+
+resetBtn.addEventListener("click", () => {
+  if (running) return;
+  resetPlayer();
+});
+
+runBtn.addEventListener("click", runAlgorithm);
+
+renderMaze();
+renderQueue();

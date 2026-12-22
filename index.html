@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Maze</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Title & Intro Screen -->
+    <section id="intro-screen" class="card intro-screen" aria-labelledby="game-title">
+      <div class="badge">Logic &amp; Pathfinding</div>
+      <h1 id="game-title" class="game-title">Algorithm Maze</h1>
+
+      <p class="objective">
+        <strong>Objective:</strong> Reach the glowing exit tile in as few steps as possible without hitting walls.
+      </p>
+
+      <p class="explanation">
+        Guide your character through the maze by building a sequence of <strong>algorithmic steps</strong>—like
+        <code>Move Forward</code>, <code>Turn Left</code>, and <code>Turn Right</code>—then execute your program to watch your character follow your instructions.
+      </p>
+
+      <div class="steps-preview" aria-label="Example algorithmic steps">
+        <span class="step-chip">1. Move Forward</span>
+        <span class="step-chip">2. Turn Right</span>
+        <span class="step-chip">3. Move Forward</span>
+      </div>
+
+      <button id="play-btn" class="btn-primary" type="button">Play</button>
+    </section>
+
+    <!-- Playable Maze Screen -->
+    <section id="game-screen" class="card game-screen hidden" aria-label="Algorithm Maze Game">
+      <header class="game-header">
+        <div>
+          <h2 class="game-subtitle">Algorithm Maze</h2>
+          <p id="level-label" class="level-label">Level 1 — First Steps</p>
+        </div>
+        <button id="back-btn" class="btn-secondary" type="button">Back to Intro</button>
+      </header>
+
+      <div class="game-layout">
+        <div class="maze-panel">
+          <div id="maze-grid" class="maze-grid" role="grid" aria-label="Maze grid"></div>
+          <p id="status-msg" class="status-msg" aria-live="polite">
+            Add algorithmic steps, then press Run.
+          </p>
+        </div>
+
+        <aside class="controls-panel">
+          <h3>Build Your Algorithm</h3>
+          <div class="command-buttons">
+            <button class="btn-cmd" data-cmd="FORWARD" type="button">Move Forward</button>
+            <button class="btn-cmd" data-cmd="LEFT" type="button">Turn Left</button>
+            <button class="btn-cmd" data-cmd="RIGHT" type="button">Turn Right</button>
+          </div>
+
+          <div class="queue-header">
+            <span>Program Queue</span>
+            <button id="clear-btn" class="btn-text" type="button">Clear</button>
+          </div>
+          <ol id="program-queue" class="program-queue"></ol>
+
+          <div class="run-controls">
+            <button id="run-btn" class="btn-primary" type="button">Run Algorithm</button>
+            <button id="reset-btn" class="btn-secondary" type="button">Reset</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

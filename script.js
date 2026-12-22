@@ -89,9 +89,52 @@ function renderMaze() {
 
 function renderQueue() {
   programQueueEl.innerHTML = "";
-  queue.forEach((cmd) => {
+  queue.forEach((cmd, idx) => {
     const li = document.createElement("li");
-    li.textContent = CMD_LABELS[cmd];
+
+    const label = document.createElement("span");
+    label.textContent = CMD_LABELS[cmd];
+
+    const actions = document.createElement("span");
+    actions.className = "queue-item-actions";
+
+    const upBtn = document.createElement("button");
+    upBtn.type = "button";
+    upBtn.className = "btn-mini";
+    upBtn.textContent = "↑";
+    upBtn.title = "Move step up";
+    upBtn.disabled = idx === 0;
+    upBtn.addEventListener("click", () => {
+      if (running || idx === 0) return;
+      [queue[idx - 1], queue[idx]] = [queue[idx], queue[idx - 1]];
+      renderQueue();
+    });
+
+    const downBtn = document.createElement("button");
+    downBtn.type = "button";
+    downBtn.className = "btn-mini";
+    downBtn.textContent = "↓";
+    downBtn.title = "Move step down";
+    downBtn.disabled = idx === queue.length - 1;
+    downBtn.addEventListener("click", () => {
+      if (running || idx === queue.length - 1) return;
+      [queue[idx], queue[idx + 1]] = [queue[idx + 1], queue[idx]];
+      renderQueue();
+    });
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "btn-mini";
+    removeBtn.textContent = "×";
+    removeBtn.title = "Remove step";
+    removeBtn.addEventListener("click", () => {
+      if (running) return;
+      queue.splice(idx, 1);
+      renderQueue();
+    });
+
+    actions.append(upBtn, downBtn, removeBtn);
+    li.append(label, actions);
     programQueueEl.appendChild(li);
   });
 }

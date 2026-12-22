@@ -23,12 +23,12 @@ function showScreen(target) {
   });
 }
 
-// 0 = path, 1 = wall, 2 = goal
+// 0 = path, 1 = wall, 2 = goal, 3 = obstacle
 const MAZE = [
   [0, 0, 1, 0, 0],
-  [1, 0, 1, 0, 1],
+  [1, 0, 3, 0, 1],
   [0, 0, 0, 0, 0],
-  [0, 1, 1, 1, 0],
+  [0, 1, 3, 1, 0],
   [0, 0, 0, 1, 2],
 ];
 
@@ -57,6 +57,11 @@ function renderMaze() {
       const cell = document.createElement("div");
       cell.className = "cell";
       if (MAZE[r][c] === 1) cell.classList.add("wall");
+      if (MAZE[r][c] === 3) {
+        cell.classList.add("obstacle");
+        cell.textContent = "▲";
+        cell.setAttribute("aria-label", "Obstacle");
+      }
       if (MAZE[r][c] === 2) {
         cell.classList.add("goal");
         cell.textContent = "★";
@@ -116,10 +121,22 @@ async function runAlgorithm() {
         nr >= MAZE.length ||
         nc < 0 ||
         nc >= MAZE[0].length ||
-        MAZE[nr][nc] === 1
+        MAZE[nr][nc] === 1 ||
+        MAZE[nr][nc] === 3
       ) {
+        const hitObstacle =
+          nr >= 0 &&
+          nr < MAZE.length &&
+          nc >= 0 &&
+          nc < MAZE[0].length &&
+          MAZE[nr][nc] === 3;
         renderMaze();
-        setStatus("Blocked by a wall! Adjust your steps and try again.", "error");
+        setStatus(
+          hitObstacle
+            ? "Blocked by an obstacle! Adjust your steps and try again."
+            : "Blocked by a wall! Adjust your steps and try again.",
+          "error"
+        );
         running = false;
         runBtn.disabled = false;
         return;

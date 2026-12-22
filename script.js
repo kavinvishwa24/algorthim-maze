@@ -41,9 +41,17 @@ const DIRS = [
 ];
 
 const CMD_LABELS = {
-  FORWARD: "Move Forward",
-  LEFT: "Turn Left",
-  RIGHT: "Turn Right",
+  UP: "Move Up",
+  DOWN: "Move Down",
+  LEFT: "Move Left",
+  RIGHT: "Move Right",
+};
+
+const CMD_TO_DIR = {
+  UP: 0,
+  RIGHT: 1,
+  DOWN: 2,
+  LEFT: 3,
 };
 
 let player = { r: 0, c: 0, dir: 1 };
@@ -109,13 +117,11 @@ async function runAlgorithm() {
 
   for (const cmd of queue) {
     await new Promise((res) => setTimeout(res, 320));
-    if (cmd === "LEFT") {
-      player.dir = (player.dir + 3) % 4;
-    } else if (cmd === "RIGHT") {
-      player.dir = (player.dir + 1) % 4;
-    } else if (cmd === "FORWARD") {
-      const nr = player.r + DIRS[player.dir].dr;
-      const nc = player.c + DIRS[player.dir].dc;
+    const dirIndex = CMD_TO_DIR[cmd];
+    if (dirIndex !== undefined) {
+      player.dir = dirIndex;
+      const nr = player.r + DIRS[dirIndex].dr;
+      const nc = player.c + DIRS[dirIndex].dc;
       if (
         nr < 0 ||
         nr >= MAZE.length ||

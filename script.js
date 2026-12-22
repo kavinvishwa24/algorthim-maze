@@ -34,10 +34,10 @@ const MAZE = [
 
 // Directions: 0 = N, 1 = E, 2 = S, 3 = W
 const DIRS = [
-  { dr: -1, dc: 0, icon: "▲" },
-  { dr: 0, dc: 1, icon: "▶" },
-  { dr: 1, dc: 0, icon: "▼" },
-  { dr: 0, dc: -1, icon: "◀" },
+  { dr: -1, dc: 0, angle: 0 },
+  { dr: 0, dc: 1, angle: 90 },
+  { dr: 1, dc: 0, angle: 180 },
+  { dr: 0, dc: -1, angle: 270 },
 ];
 
 const CMD_LABELS = {
@@ -63,7 +63,11 @@ function renderMaze() {
       }
       if (player.r === r && player.c === c) {
         cell.classList.add("player");
-        cell.textContent = DIRS[player.dir].icon;
+        const sprite = document.createElement("div");
+        sprite.className = running ? "player-sprite walking" : "player-sprite";
+        sprite.style.transform = `rotate(${DIRS[player.dir].angle}deg)`;
+        sprite.setAttribute("aria-label", "Player character");
+        cell.appendChild(sprite);
       }
       mazeGrid.appendChild(cell);
     }
